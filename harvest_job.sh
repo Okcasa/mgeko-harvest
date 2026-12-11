@@ -26,10 +26,12 @@ prepare() {
 
 run() {
   cd "$UI" || return 1
+  # the schedule is every third day; look back five so a dropped or late run
+  # still covers the days it missed
   echo "kunmanga:"
-  python3 cron_kunmanga.py --days 3 --max "$MAX" || echo "kunmanga step failed"
+  python3 cron_kunmanga.py --days 5 --max "$MAX" || echo "kunmanga step failed"
   echo "comick:"
-  python3 cron_comick.py --days 3 --max 400 || echo "comick step failed"
+  python3 cron_comick.py --days 5 --max 400 || echo "comick step failed"
   # bato1 has no incremental crawler: its shelf is the original import, and its
   # dates come from the series sitemaps, 18 files of one lastmod per series
   # the crawl state only holds the series a run fetched; kunmanga's five series

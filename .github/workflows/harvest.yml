@@ -1,11 +1,12 @@
 name: harvest
 
-# Same cadence as the local cron, in UTC.  Scheduled runs on GitHub are
-# best-effort: under load they can start late or be dropped, so every step is
-# safe to repeat and state is only advanced at the end.
+# Every third day, 06:17 UTC.  Scheduled runs on GitHub are best-effort: under
+# load they can start late or be dropped, so every step is safe to repeat and
+# state is only advanced at the end.  The crawl window in harvest_job.sh is
+# wider than this interval so one dropped run cannot leave a gap.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 6 */3 * *"
   workflow_dispatch:
 
 concurrency:

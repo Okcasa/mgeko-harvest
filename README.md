@@ -1,9 +1,9 @@
 # mgeko harvest
 
-Runs the kunmanga + Comick harvest every six hours on GitHub Actions instead of
+Runs the kunmanga + Comick harvest every third day on GitHub Actions instead of
 a laptop cron, rebuilds the harvest half of the site, and uploads it to R2.
 
-    every 6h:  prepare -> run -> save
+    every 3d:  prepare -> run -> save
     prepare    lay the scripts out, pull state from R2, restore static inputs
     run        crawl, build harvest rows + reader shards, rebuild the library
                shelf and catalog feed, upload the changed objects
